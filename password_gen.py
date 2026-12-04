@@ -14,6 +14,8 @@ SYMBOLS = "!@#$%^&*()-_=+"
 
 
 def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True):
+    if not isinstance(length, int) or isinstance(length, bool):
+        raise TypeError("Password length must be an integer.")
     if length < 4:
         raise ValueError("Password length must be at least 4.")
     chars = LOWER
