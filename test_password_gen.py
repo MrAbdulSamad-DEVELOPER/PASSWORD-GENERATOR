@@ -17,6 +17,14 @@ class TestPasswordGen(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate_password(3)
 
+    def test_non_integer_length_fails(self):
+        with self.assertRaises(TypeError):
+            generate_password(12.5)
+        with self.assertRaises(TypeError):
+            generate_password("12")
+        with self.assertRaises(TypeError):
+            generate_password(True)
+
     def test_contains_upper_digit_symbol(self):
         password = generate_password(16)
         self.assertTrue(any(c.isupper() for c in password))
