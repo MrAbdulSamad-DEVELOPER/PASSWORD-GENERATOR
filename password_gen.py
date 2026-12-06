@@ -35,6 +35,8 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
 
 
 def password_strength(password):
+    if not isinstance(password, str):
+        raise TypeError("Password must be a string.")
     score = 0
     if len(password) >= 12:
         score += 1

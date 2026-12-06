@@ -44,6 +44,13 @@ class TestPasswordGen(unittest.TestCase):
     def test_strength_strong(self):
         self.assertEqual(password_strength("Abcdef123!@#x"), "Strong")
 
+    def test_strength_non_string_fails(self):
+        with self.assertRaises(TypeError):
+            password_strength(123)
+        with self.assertRaises(TypeError):
+            password_strength(None)
+        with self.assertRaises(TypeError):
+            password_strength(b"Abc123!")
 
 if __name__ == "__main__":
     unittest.main()
