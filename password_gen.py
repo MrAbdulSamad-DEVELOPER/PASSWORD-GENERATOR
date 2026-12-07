@@ -11,6 +11,7 @@ LOWER = string.ascii_lowercase
 UPPER = string.ascii_uppercase
 DIGITS = string.digits
 SYMBOLS = "!@#$%^&*()-_=+"
+MAX_PASSWORD_LENGTH = 128
 
 
 def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True):
@@ -18,6 +19,8 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
         raise TypeError("Password length must be an integer.")
     if length < 4:
         raise ValueError("Password length must be at least 4.")
+    if length > MAX_PASSWORD_LENGTH:
+        raise ValueError("Password length must be at most 128.")
     chars = LOWER
     required = [secrets.choice(LOWER)]
     if use_upper:

@@ -17,7 +17,12 @@ class TestPasswordGen(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate_password(3)
 
-    def test_non_integer_length_fails(self):
+    def test_too_long_fails(self):
+        with self.assertRaises(ValueError):
+            generate_password(129)
+                self.assertEqual(len(generate_password(128)), 128)
+    
+        def test_non_integer_length_fails(self):
         with self.assertRaises(TypeError):
             generate_password(12.5)
         with self.assertRaises(TypeError):
