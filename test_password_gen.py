@@ -43,6 +43,11 @@ class TestPasswordGen(unittest.TestCase):
     def test_strength_weak(self):
         self.assertEqual(password_strength("abc"), "Weak")
 
+    def test_strength_short_password_always_weak(self):
+        self.assertEqual(password_strength("aA1!"), "Weak")
+        self.assertEqual(password_strength("Abc12!x"), "Weak")
+        self.assertEqual(password_strength("Abc12!xy"), "Good")
+
     def test_strength_good(self):
         self.assertEqual(password_strength("Abcdef123"), "Good")
 
