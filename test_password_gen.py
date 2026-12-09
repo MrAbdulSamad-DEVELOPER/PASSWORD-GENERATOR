@@ -54,6 +54,10 @@ class TestPasswordGen(unittest.TestCase):
     def test_strength_strong(self):
         self.assertEqual(password_strength("Abcdef123!@#x"), "Strong")
 
+        def test_strength_counts_any_punctuation_symbol(self):
+            self.assertEqual(password_strength("Abcdefghij1~"), "Strong")
+            self.assertEqual(password_strength("Abcdefghij1?"), "Strong")
+
     def test_strength_non_string_fails(self):
         with self.assertRaises(TypeError):
             password_strength(123)
