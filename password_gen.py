@@ -51,7 +51,7 @@ def password_strength(password):
         score += 1
     if any(c.isdigit() for c in password):
         score += 1
-    if any(c in SYMBOLS for c in password):
+    if any(c in string.punctuation for c in password):
         score += 1
     if score <= 2:
         return "Weak"
