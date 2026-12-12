@@ -21,6 +21,13 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
         raise ValueError("Password length must be at least 4.")
     if length > MAX_PASSWORD_LENGTH:
         raise ValueError("Password length must be at most 128.")
+    for option_name, option in (
+        ("use_upper", use_upper),
+        ("use_digits", use_digits),
+        ("use_symbols", use_symbols),
+    ):
+        if not isinstance(option, bool):
+            raise TypeError(f"{option_name} must be True or False.")
     chars = LOWER
     required = [secrets.choice(LOWER)]
     if use_upper:
