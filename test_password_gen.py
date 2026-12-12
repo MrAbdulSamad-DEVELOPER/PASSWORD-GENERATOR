@@ -30,6 +30,14 @@ class TestPasswordGen(unittest.TestCase):
         with self.assertRaises(TypeError):
             generate_password(True)
 
+    def test_non_boolean_options_fail(self):
+        with self.assertRaises(TypeError):
+            generate_password(12, use_upper="no")
+        with self.assertRaises(TypeError):
+            generate_password(12, use_digits=1)
+        with self.assertRaises(TypeError):
+            generate_password(12, use_symbols=None)
+
     def test_contains_upper_digit_symbol(self):
         password = generate_password(16)
         self.assertTrue(any(c.isupper() for c in password))
