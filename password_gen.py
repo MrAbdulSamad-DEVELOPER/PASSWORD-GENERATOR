@@ -14,7 +14,7 @@ SYMBOLS = "!@#$%^&*()-_=+"
 MAX_PASSWORD_LENGTH = 128
 
 
-def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True):
+def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True, exclude_ambiguous=False):
     if not isinstance(length, int) or isinstance(length, bool):
         raise TypeError("Password length must be an integer.")
     if length < 4:
@@ -25,17 +25,25 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
         ("use_upper", use_upper),
         ("use_digits", use_digits),
         ("use_symbols", use_symbols),
+        ("exclude_ambiguous", exclude_ambiguous),
     ):
         if not isinstance(option, bool):
             raise TypeError(f"{option_name} must be True or False.")
-    chars = LOWER
-    required = [secrets.choice(LOWER)]
+    lower, upper, digits = LOWER, UPPER, DIGITS
+    if exclude_ambiguous:
+        # Drop look-alike characters (l/I/1 and O/0) that are easy to
+        # misread when a password is typed by hand.
+        lower = lower.replace("l", "")
+        upper = upper.replace("I", "").replace("O", "")
+        digits = digits.replace("1", "").replace("0", "")
+    chars = lower
+    required = [secrets.choice(lower)]
     if use_upper:
-        chars += UPPER
-        required.append(secrets.choice(UPPER))
+        chars += upper
+        required.append(secrets.choice(upper))
     if use_digits:
-        chars += DIGITS
-        required.append(secrets.choice(DIGITS))
+        chars += digits
+        required.append(secrets.choice(digits))
     if use_symbols:
         chars += SYMBOLS
         required.append(secrets.choice(SYMBOLS))
