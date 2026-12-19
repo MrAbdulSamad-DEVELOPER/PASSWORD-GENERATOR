@@ -31,8 +31,8 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
             raise TypeError(f"{option_name} must be True or False.")
     if not isinstance(exclude_characters, str):
         raise TypeError("exclude_characters must be a string.")
-            lower, upper, digits, symbols = LOWER, UPPER, DIGITS, SYMBOLS
-            if exclude_characters:
+    lower, upper, digits, symbols = LOWER, UPPER, DIGITS, SYMBOLS
+    if exclude_characters:
         # Drop characters a site does not allow (e.g. quotes or angle
         # brackets) from every pool before generating.
         excluded = set(exclude_characters)
