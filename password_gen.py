@@ -14,7 +14,7 @@ SYMBOLS = "!@#$%^&*()-_=+"
 MAX_PASSWORD_LENGTH = 128
 
 
-def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True, exclude_ambiguous=False):
+def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True, exclude_ambiguous=False, exclude_characters=""):
     if not isinstance(length, int) or isinstance(length, bool):
         raise TypeError("Password length must be an integer.")
     if length < 4:
@@ -29,7 +29,25 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
     ):
         if not isinstance(option, bool):
             raise TypeError(f"{option_name} must be True or False.")
-    lower, upper, digits = LOWER, UPPER, DIGITS
+    if not isinstance(exclude_characters, str):
+        raise TypeError("exclude_characters must be a string.")
+            lower, upper, digits, symbols = LOWER, UPPER, DIGITS, SYMBOLS
+            if exclude_characters:
+        # Drop characters a site does not allow (e.g. quotes or angle
+        # brackets) from every pool before generating.
+        excluded = set(exclude_characters)
+        lower = "".join(c for c in lower if c not in excluded)
+        upper = "".join(c for c in upper if c not in excluded)
+        digits = "".join(c for c in digits if c not in excluded)
+        symbols = "".join(c for c in symbols if c not in excluded)
+        if not lower:
+            raise ValueError("exclude_characters removes every lowercase letter.")
+        if use_upper and not upper:
+            raise ValueError("exclude_characters removes every uppercase letter.")
+        if use_digits and not digits:
+            raise ValueError("exclude_characters removes every digit.")
+        if use_symbols and not symbols:
+            raise ValueError("exclude_characters removes every symbol.")
     if exclude_ambiguous:
         # Drop look-alike characters (l/I/1 and O/0) that are easy to
         # misread when a password is typed by hand.
@@ -45,8 +63,8 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
         chars += digits
         required.append(secrets.choice(digits))
     if use_symbols:
-        chars += SYMBOLS
-        required.append(secrets.choice(SYMBOLS))
+        chars += symbols
+        required.append(secrets.choice(symbols))
     password = required + [secrets.choice(chars) for _ in range(length - len(required))]
     secrets.SystemRandom().shuffle(password)
     return "".join(password)
