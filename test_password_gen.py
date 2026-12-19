@@ -86,5 +86,18 @@ class TestPasswordGen(unittest.TestCase):
         with self.assertRaises(TypeError):
             generate_password(12, exclude_ambiguous="yes")
 
+    def test_exclude_characters_removes_them_from_every_pool(self):
+        password = generate_password(128, exclude_characters="abcXYZ019!@#")
+        self.assertEqual(len(password), 128)
+        self.assertTrue(all(c not in "abcXYZ019!@#" for c in password))
+        self.assertTrue(any(c.isupper() for c in password))
+        self.assertTrue(any(c.isdigit() for c in password))
+
+    def test_exclude_characters_that_empties_a_pool_fails(self):
+        with self.assertRaises(ValueError):
+            generate_password(12, exclude_characters="abcdefghijklmnopqrstuvwxyz")
+        with self.assertRaises(TypeError):
+            generate_password(12, exclude_characters=123)
+
 if __name__ == "__main__":
     unittest.main()
