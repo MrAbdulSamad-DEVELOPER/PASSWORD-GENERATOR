@@ -70,6 +70,33 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
     return "".join(password)
 
 
+def generate_multiple(count, **options):
+    """Generate ``count`` different passwords with the same options.
+
+    Useful when several accounts each need their own password. Every
+    password in the returned list is unique; ``options`` are passed
+    through to :func:`generate_password`.
+    """
+    if not isinstance(count, int) or isinstance(count, bool):
+        raise TypeError("Count must be an integer.")
+    if count < 1:
+        raise ValueError("Count must be at least 1.")
+    if count > 100:
+        raise ValueError("Count must be at most 100.")
+    passwords = []
+    seen = set()
+    attempts = 0
+    while len(passwords) < count:
+        attempts += 1
+        if attempts > count * 100:
+            raise ValueError("Could not generate that many different passwords with these options.")
+        candidate = generate_password(**options)
+        if candidate not in seen:
+            seen.add(candidate)
+            passwords.append(candidate)
+    return passwords
+
+
 def password_strength(password):
     if not isinstance(password, str):
         raise TypeError("Password must be a string.")
