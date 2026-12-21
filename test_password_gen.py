@@ -3,7 +3,7 @@
 import string
 import unittest
 
-from password_gen import generate_password, password_strength
+from password_gen import generate_multiple, generate_password, password_strength
 
 
 class TestPasswordGen(unittest.TestCase):
@@ -98,6 +98,22 @@ class TestPasswordGen(unittest.TestCase):
             generate_password(12, exclude_characters="abcdefghijklmnopqrstuvwxyz")
         with self.assertRaises(TypeError):
             generate_password(12, exclude_characters=123)
+
+    def test_generate_multiple_returns_unique_passwords(self):
+        passwords = generate_multiple(10, length=16)
+        self.assertEqual(len(passwords), 10)
+        self.assertEqual(len(set(passwords)), 10)
+        self.assertTrue(all(len(p) == 16 for p in passwords))
+
+    def test_generate_multiple_rejects_bad_count(self):
+        with self.assertRaises(ValueError):
+            generate_multiple(0)
+        with self.assertRaises(ValueError):
+            generate_multiple(101)
+        with self.assertRaises(TypeError):
+            generate_multiple("5")
+        with self.assertRaises(TypeError):
+            generate_multiple(True)
 
 if __name__ == "__main__":
     unittest.main()
