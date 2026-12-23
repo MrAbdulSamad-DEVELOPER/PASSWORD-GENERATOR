@@ -115,5 +115,16 @@ class TestPasswordGen(unittest.TestCase):
         with self.assertRaises(TypeError):
             generate_multiple(True)
 
+    def test_use_lower_false_makes_digits_only_password(self):
+        password = generate_password(20, use_lower=False, use_upper=False, use_symbols=False)
+        self.assertEqual(len(password), 20)
+        self.assertTrue(password.isdigit())
+
+    def test_no_character_type_enabled_fails(self):
+        with self.assertRaises(ValueError):
+            generate_password(12, use_lower=False, use_upper=False, use_digits=False, use_symbols=False)
+        with self.assertRaises(TypeError):
+            generate_password(12, use_lower="yes")
+
 if __name__ == "__main__":
     unittest.main()
