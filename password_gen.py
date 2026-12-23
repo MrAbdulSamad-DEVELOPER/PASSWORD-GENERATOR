@@ -14,7 +14,7 @@ SYMBOLS = "!@#$%^&*()-_=+"
 MAX_PASSWORD_LENGTH = 128
 
 
-def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True, exclude_ambiguous=False, exclude_characters=""):
+def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=True, exclude_ambiguous=False, exclude_characters="", use_lower=True):
     if not isinstance(length, int) or isinstance(length, bool):
         raise TypeError("Password length must be an integer.")
     if length < 4:
@@ -22,6 +22,7 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
     if length > MAX_PASSWORD_LENGTH:
         raise ValueError("Password length must be at most 128.")
     for option_name, option in (
+        ("use_lower", use_lower),
         ("use_upper", use_upper),
         ("use_digits", use_digits),
         ("use_symbols", use_symbols),
@@ -31,6 +32,8 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
             raise TypeError(f"{option_name} must be True or False.")
     if not isinstance(exclude_characters, str):
         raise TypeError("exclude_characters must be a string.")
+    if not (use_lower or use_upper or use_digits or use_symbols):
+        raise ValueError("At least one character type must be enabled.")
     lower, upper, digits, symbols = LOWER, UPPER, DIGITS, SYMBOLS
     if exclude_characters:
         # Drop characters a site does not allow (e.g. quotes or angle
@@ -40,7 +43,7 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
         upper = "".join(c for c in upper if c not in excluded)
         digits = "".join(c for c in digits if c not in excluded)
         symbols = "".join(c for c in symbols if c not in excluded)
-        if not lower:
+        if use_lower and not lower:
             raise ValueError("exclude_characters removes every lowercase letter.")
         if use_upper and not upper:
             raise ValueError("exclude_characters removes every uppercase letter.")
@@ -54,20 +57,20 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
         lower = lower.replace("l", "")
         upper = upper.replace("I", "").replace("O", "")
         digits = digits.replace("1", "").replace("0", "")
-    chars = lower
-    required = [secrets.choice(lower)]
-    if use_upper:
-        chars += upper
-        required.append(secrets.choice(upper))
-    if use_digits:
-        chars += digits
-        required.append(secrets.choice(digits))
-    if use_symbols:
-        chars += symbols
-        required.append(secrets.choice(symbols))
-    password = required + [secrets.choice(chars) for _ in range(length - len(required))]
-    secrets.SystemRandom().shuffle(password)
-    return "".join(password)
+        chars = lower if use_lower else ""
+        required = [secrets.choice(lower)] if use_lower else []
+        if use_upper:
+            chars += upper
+            required.append(secrets.choice(upper))
+        if use_digits:
+            chars += digits
+            required.append(secrets.choice(digits))
+        if use_symbols:
+                chars += symbols
+                required.append(secrets.choice(symbols))
+        password = required + [secrets.choice(chars) for _ in range(length - len(required))]
+        secrets.SystemRandom().shuffle(password)
+        return "".join(password)
 
 
 def generate_multiple(count, **options):
