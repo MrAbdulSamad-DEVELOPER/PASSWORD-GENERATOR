@@ -30,47 +30,47 @@ def generate_password(length=12, use_upper=True, use_digits=True, use_symbols=Tr
     ):
         if not isinstance(option, bool):
             raise TypeError(f"{option_name} must be True or False.")
-        if not isinstance(exclude_characters, str):
-            raise TypeError("exclude_characters must be a string.")
-        if not (use_lower or use_upper or use_digits or use_symbols):
-            raise ValueError("At least one character type must be enabled.")
-        lower, upper, digits, symbols = LOWER, UPPER, DIGITS, SYMBOLS
-        if exclude_characters:
-            # Drop characters a site does not allow (e.g. quotes or angle
-            # brackets) from every pool before generating.
-            excluded = set(exclude_characters)
-            lower = "".join(c for c in lower if c not in excluded)
-            upper = "".join(c for c in upper if c not in excluded)
-            digits = "".join(c for c in digits if c not in excluded)
-            symbols = "".join(c for c in symbols if c not in excluded)
-            if use_lower and not lower:
-                raise ValueError("exclude_characters removes every lowercase letter.")
-            if use_upper and not upper:
-                raise ValueError("exclude_characters removes every uppercase letter.")
-            if use_digits and not digits:
-                raise ValueError("exclude_characters removes every digit.")
-            if use_symbols and not symbols:
-                raise ValueError("exclude_characters removes every symbol.")
-        if exclude_ambiguous:
-            # Drop look-alike characters (l/I/1 and O/0) that are easy to
-            # misread when a password is typed by hand.
-            lower = lower.replace("l", "")
-            upper = upper.replace("I", "").replace("O", "")
-            digits = digits.replace("1", "").replace("0", "")
-        chars = lower if use_lower else ""
-        required = [secrets.choice(lower)] if use_lower else []
-        if use_upper:
-            chars += upper
-            required.append(secrets.choice(upper))
-        if use_digits:
-            chars += digits
-            required.append(secrets.choice(digits))
-        if use_symbols:
-                chars += symbols
-                required.append(secrets.choice(symbols))
-        password = required + [secrets.choice(chars) for _ in range(length - len(required))]
-        secrets.SystemRandom().shuffle(password)
-        return "".join(password)
+    if not isinstance(exclude_characters, str):
+        raise TypeError("exclude_characters must be a string.")
+    if not (use_lower or use_upper or use_digits or use_symbols):
+        raise ValueError("At least one character type must be enabled.")
+    lower, upper, digits, symbols = LOWER, UPPER, DIGITS, SYMBOLS
+    if exclude_characters:
+        # Drop characters a site does not allow (e.g. quotes or angle
+        # brackets) from every pool before generating.
+        excluded = set(exclude_characters)
+        lower = "".join(c for c in lower if c not in excluded)
+        upper = "".join(c for c in upper if c not in excluded)
+        digits = "".join(c for c in digits if c not in excluded)
+        symbols = "".join(c for c in symbols if c not in excluded)
+        if use_lower and not lower:
+            raise ValueError("exclude_characters removes every lowercase letter.")
+        if use_upper and not upper:
+            raise ValueError("exclude_characters removes every uppercase letter.")
+        if use_digits and not digits:
+            raise ValueError("exclude_characters removes every digit.")
+        if use_symbols and not symbols:
+            raise ValueError("exclude_characters removes every symbol.")
+    if exclude_ambiguous:
+        # Drop look-alike characters (l/I/1 and O/0) that are easy to
+        # misread when a password is typed by hand.
+        lower = lower.replace("l", "")
+        upper = upper.replace("I", "").replace("O", "")
+        digits = digits.replace("1", "").replace("0", "")
+    chars = lower if use_lower else ""
+    required = [secrets.choice(lower)] if use_lower else []
+    if use_upper:
+        chars += upper
+        required.append(secrets.choice(upper))
+    if use_digits:
+        chars += digits
+        required.append(secrets.choice(digits))
+    if use_symbols:
+        chars += symbols
+        required.append(secrets.choice(symbols))
+    password = required + [secrets.choice(chars) for _ in range(length - len(required))]
+    secrets.SystemRandom().shuffle(password)
+    return "".join(password)
 
 
 def generate_multiple(count, **options):
