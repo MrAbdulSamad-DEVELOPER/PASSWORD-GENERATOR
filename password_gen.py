@@ -123,6 +123,22 @@ def password_strength(password):
     return "Strong"
 
 
+def password_character_types(password):
+    """Report which character types a password contains.
+
+    Returns a dict with ``lower``, ``upper``, ``digit`` and ``symbol``
+    keys, so a form can show live feedback about what is still missing.
+    """
+    if not isinstance(password, str):
+        raise TypeError("Password must be a string.")
+    return {
+        "lower": any(c.islower() for c in password),
+        "upper": any(c.isupper() for c in password),
+        "digit": any(c.isdigit() for c in password),
+        "symbol": any(c in string.punctuation for c in password),
+    }
+
+
 def main():
     password = generate_password(16)
     print(f"Generated password: {password}")

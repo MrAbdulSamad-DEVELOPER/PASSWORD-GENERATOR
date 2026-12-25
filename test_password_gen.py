@@ -3,7 +3,7 @@
 import string
 import unittest
 
-from password_gen import generate_multiple, generate_password, password_strength
+from password_gen import generate_multiple, generate_password, password_character_types, password_strength
 
 
 class TestPasswordGen(unittest.TestCase):
@@ -125,6 +125,25 @@ class TestPasswordGen(unittest.TestCase):
             generate_password(12, use_lower=False, use_upper=False, use_digits=False, use_symbols=False)
         with self.assertRaises(TypeError):
             generate_password(12, use_lower="yes")
+
+    def test_password_character_types_reports_each_type(self):
+        self.assertEqual(
+            password_character_types("Abc123!"),
+            {"lower": True, "upper": True, "digit": True, "symbol": True},
+        )
+        self.assertEqual(
+            password_character_types("abc123"),
+            {"lower": True, "upper": False, "digit": True, "symbol": False},
+        )
+        self.assertEqual(
+            password_character_types(""),
+            {"lower": False, "upper": False, "digit": False, "symbol": False},
+        )
+
+    def test_password_character_types_non_string_fails(self):
+        for bad in (123, None, b"Abc123!"):
+            with self.assertRaises(TypeError):
+                password_character_types(bad)
 
 if __name__ == "__main__":
     unittest.main()
