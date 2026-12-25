@@ -13,6 +13,7 @@ A small Python tool that generates secure random passwords and checks password s
 - Password strength check: Weak / Good / Strong (must be given a string); passwords shorter than 8 characters are always Weak; any punctuation symbol counts
 - Pass `use_lower=False` to leave out lowercase letters (for example, a digits-only PIN-style password with the other types also off); turning every character type off is rejected with a clear error
 - `generate_multiple(count, ...)` generates up to 100 different passwords at once (for example, one per account), each guaranteed unique, with the same options as `generate_password`
+- `password_character_types(password)` reports which character types a password contains (`lower` / `upper` / `digit` / `symbol`), so a form can show what is still missing; it must be given a string
 
 ## Run it
 
@@ -29,4 +30,4 @@ python -m unittest test_password_gen.py -v
 ## Project structure
 
 - `password_gen.py` — password generation and strength check
-- `test_password_gen.py` — unit tests (22 tests)
+- `test_password_gen.py` — unit tests (24 tests)
