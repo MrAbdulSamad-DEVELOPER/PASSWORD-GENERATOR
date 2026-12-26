@@ -3,7 +3,7 @@
 import string
 import unittest
 
-from password_gen import generate_multiple, generate_password, password_character_types, password_entropy, password_strength
+from password_gen import generate_multiple, generate_password, has_repeated_characters, password_character_types, password_entropy, password_strength
 
 
 class TestPasswordGen(unittest.TestCase):
@@ -155,6 +155,18 @@ class TestPasswordGen(unittest.TestCase):
         self.assertEqual(password_entropy(""), 0.0)
         with self.assertRaises(TypeError):
             password_entropy(12345678)
+
+
+
+    def test_repeated_characters_detected(self):
+        self.assertTrue(has_repeated_characters("aab"))
+        self.assertTrue(has_repeated_characters("Abc1!A"))
+        self.assertFalse(has_repeated_characters("Abc1!xyz"))
+
+    def test_repeated_characters_empty_and_non_string(self):
+        self.assertFalse(has_repeated_characters(""))
+        with self.assertRaises(TypeError):
+            has_repeated_characters(112233)
 
 
 if __name__ == "__main__":
