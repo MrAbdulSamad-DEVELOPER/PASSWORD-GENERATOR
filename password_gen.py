@@ -4,6 +4,7 @@ Generate random passwords with a chosen length and character sets,
 and check how strong a password is.
 """
 
+import math
 import secrets
 import string
 
@@ -137,6 +138,26 @@ def password_character_types(password):
         "digit": any(c.isdigit() for c in password),
         "symbol": any(c in string.punctuation for c in password),
     }
+
+
+def password_entropy(password):
+    if not isinstance(password, str):
+        raise TypeError("Password must be a string.")
+    if not password:
+        return 0.0
+    types = password_character_types(password)
+    pool = 0
+    if types["lower"]:
+        pool += len(LOWER)
+    if types["upper"]:
+        pool += len(UPPER)
+    if types["digit"]:
+        pool += len(DIGITS)
+    if types["symbol"]:
+        pool += len(SYMBOLS)
+    if pool == 0:
+        pool = len(set(password))
+    return round(len(password) * math.log2(pool), 2)
 
 
 def main():
