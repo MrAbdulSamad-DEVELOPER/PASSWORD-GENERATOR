@@ -3,7 +3,7 @@
 import string
 import unittest
 
-from password_gen import generate_multiple, generate_password, password_character_types, password_strength
+from password_gen import generate_multiple, generate_password, password_character_types, password_entropy, password_strength
 
 
 class TestPasswordGen(unittest.TestCase):
@@ -144,6 +144,18 @@ class TestPasswordGen(unittest.TestCase):
         for bad in (123, None, b"Abc123!"):
             with self.assertRaises(TypeError):
                 password_character_types(bad)
+
+
+    def test_entropy_estimates_bits(self):
+        self.assertEqual(password_entropy("abcd"), 18.8)
+        self.assertEqual(password_entropy("Abc1!xyz"), 49.98)
+        self.assertGreater(password_entropy("Abc1!xyz"), password_entropy("abcd"))
+
+    def test_entropy_empty_and_non_string(self):
+        self.assertEqual(password_entropy(""), 0.0)
+        with self.assertRaises(TypeError):
+            password_entropy(12345678)
+
 
 if __name__ == "__main__":
     unittest.main()
