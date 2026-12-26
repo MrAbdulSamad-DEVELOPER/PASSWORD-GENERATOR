@@ -160,6 +160,12 @@ def password_entropy(password):
     return round(len(password) * math.log2(pool), 2)
 
 
+def has_repeated_characters(password):
+    if not isinstance(password, str):
+        raise TypeError("Password must be a string.")
+    return len(set(password)) != len(password)
+
+
 def main():
     password = generate_password(16)
     print(f"Generated password: {password}")
