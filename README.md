@@ -16,6 +16,7 @@ A small Python tool that generates secure random passwords and checks password s
 - `password_character_types(password)` reports which character types a password contains (`lower` / `upper` / `digit` / `symbol`), so a form can show what is still missing; it must be given a string
 - `password_entropy(password)` estimates the password's entropy in bits from its length and the character types it uses; an empty password is 0.0 bits and a non-string is rejected
 - `has_repeated_characters(password)` reports whether any character appears more than once; an empty password has no repeats and a non-string is rejected
+- `has_sequential_characters(password)` reports whether a password contains an easy-to-guess run like `abc` or `321` (letters matched case-insensitively); an empty password has no sequence and a non-string is rejected
 
 ## Run it
 
@@ -32,4 +33,4 @@ python -m unittest test_password_gen.py -v
 ## Project structure
 
 - `password_gen.py` — password generation and strength check
-- `test_password_gen.py` — unit tests (28 tests)
+- `test_password_gen.py` — unit tests (30 tests)
