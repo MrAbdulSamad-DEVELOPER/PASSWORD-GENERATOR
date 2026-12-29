@@ -3,7 +3,7 @@
 import string
 import unittest
 
-from password_gen import generate_multiple, generate_password, has_repeated_characters, password_character_types, password_entropy, password_strength
+from password_gen import generate_multiple, generate_password, has_repeated_characters, has_sequential_characters, password_character_types, password_entropy, password_strength
 
 
 class TestPasswordGen(unittest.TestCase):
@@ -167,6 +167,18 @@ class TestPasswordGen(unittest.TestCase):
         self.assertFalse(has_repeated_characters(""))
         with self.assertRaises(TypeError):
             has_repeated_characters(112233)
+
+    def test_sequential_characters_detected(self):
+        self.assertTrue(has_sequential_characters("xAbc9!"))
+        self.assertTrue(has_sequential_characters("pass321word"))
+        self.assertFalse(has_sequential_characters("xAbd9!"))
+        self.assertFalse(has_sequential_characters("a1b2c3"))
+
+    def test_sequential_characters_empty_and_non_string(self):
+        self.assertFalse(has_sequential_characters(""))
+        self.assertFalse(has_sequential_characters("ab"))
+        with self.assertRaises(TypeError):
+            has_sequential_characters(123456)
 
 
 if __name__ == "__main__":
