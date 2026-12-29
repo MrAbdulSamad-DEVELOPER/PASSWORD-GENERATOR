@@ -166,6 +166,28 @@ def has_repeated_characters(password):
     return len(set(password)) != len(password)
 
 
+def has_sequential_characters(password):
+    """Report whether a password contains a run like abc or 321.
+
+    Sequential runs of three or more letters or digits are easy to
+    guess, so a strength form can warn about them. Letters are
+    matched case-insensitively; an empty password has no sequence
+    and a non-string is rejected.
+    """
+    if not isinstance(password, str):
+        raise TypeError("Password must be a string.")
+    lowered = password.lower()
+    for index in range(len(lowered) - 2):
+        first, second, third = lowered[index:index + 3]
+        if not (first.isascii() and second.isascii() and third.isascii() and first.isalnum() and second.isalnum() and third.isalnum()):
+            continue
+        if ord(second) - ord(first) == 1 and ord(third) - ord(second) == 1:
+            return True
+        if ord(first) - ord(second) == 1 and ord(second) - ord(third) == 1:
+            return True
+    return False
+
+
 def main():
     password = generate_password(16)
     print(f"Generated password: {password}")
