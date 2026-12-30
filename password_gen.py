@@ -188,16 +188,16 @@ def has_sequential_characters(password):
     return False
 
 
-    def missing_character_types(password):
-        """List character types a password does not contain yet.
+def missing_character_types(password):
+    """List character types a password does not contain yet.
 
-        Returns the missing names from ``lower``, ``upper``, ``digit``
-        and ``symbol`` in that order, so a signup form can tell the user
-        exactly what to add. An empty password is missing all four and
-        a non-string is rejected.
-        """
-        types = password_character_types(password)
-        return [name for name in ("lower", "upper", "digit", "symbol") if not types[name]]
+    Returns the missing names from ``lower``, ``upper``, ``digit``
+    and ``symbol`` in that order, so a signup form can tell the user
+    exactly what to add. An empty password is missing all four and
+    a non-string is rejected.
+    """
+    types = password_character_types(password)
+    return [name for name in ("lower", "upper", "digit", "symbol") if not types[name]]
 
 
 def main():

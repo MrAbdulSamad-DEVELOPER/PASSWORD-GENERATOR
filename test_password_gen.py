@@ -180,18 +180,18 @@ class TestPasswordGen(unittest.TestCase):
         with self.assertRaises(TypeError):
             has_sequential_characters(123456)
 
-        def test_missing_character_types_lists_what_is_absent(self):
-            self.assertEqual(missing_character_types("Abc123!"), [])
-            self.assertEqual(missing_character_types("abc123"), ["upper", "symbol"])
-            self.assertEqual(missing_character_types("ABC"), ["lower", "digit", "symbol"])
+    def test_missing_character_types_lists_what_is_absent(self):
+        self.assertEqual(missing_character_types("Abc123!"), [])
+        self.assertEqual(missing_character_types("abc123"), ["upper", "symbol"])
+        self.assertEqual(missing_character_types("ABC"), ["lower", "digit", "symbol"])
 
-        def test_missing_character_types_empty_and_non_string(self):
-            self.assertEqual(
-                missing_character_types(""),
-                ["lower", "upper", "digit", "symbol"],
-            )
-            with self.assertRaises(TypeError):
-                missing_character_types(123)
+    def test_missing_character_types_empty_and_non_string(self):
+        self.assertEqual(
+            missing_character_types(""),
+            ["lower", "upper", "digit", "symbol"],
+        )
+        with self.assertRaises(TypeError):
+            missing_character_types(123)
 
 
 if __name__ == "__main__":
